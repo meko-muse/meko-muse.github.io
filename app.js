@@ -65,6 +65,7 @@
     const raw = window.location.hash.replace(/^#/, '').toLowerCase();
     if (VALID_TABS.includes(raw)) return raw;
     if (raw === 'soir-d-automne' || raw === 'spectrogramme') return 'accueil';
+    if (raw === 'collection-3d') return 'projets';
     return 'accueil';
   }
 
@@ -144,7 +145,7 @@
   window.addEventListener('hashchange', () => {
     const raw = window.location.hash.replace(/^#/, '').toLowerCase();
     const scrollTargetId =
-      raw === 'soir-d-automne' || raw === 'spectrogramme' ? raw : null;
+      raw === 'soir-d-automne' || raw === 'spectrogramme' || raw === 'collection-3d' ? raw : null;
     activateTab(getTabFromHash(), {
       updateHash: false,
       scrollTop: !scrollTargetId,
@@ -155,7 +156,7 @@
   // Initial state from URL hash
   const initialHash = window.location.hash.replace(/^#/, '').toLowerCase();
   const initialScrollTarget =
-    initialHash === 'soir-d-automne' || initialHash === 'spectrogramme'
+    initialHash === 'soir-d-automne' || initialHash === 'spectrogramme' || initialHash === 'collection-3d'
       ? initialHash
       : null;
   activateTab(getTabFromHash(), {

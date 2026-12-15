@@ -1083,3 +1083,33 @@ h3 {
     transition: none !important;
   }
 }
+
+/* 3D Collection (Projets) */
+.collection-3d { margin-top: 56px; scroll-margin-top: 96px; }
+.collection-header h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 6px 0 0; }
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.collection-card {
+  padding: 18px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.collection-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+  background: rgba(12, 19, 32, 0.55);
+}
+.collection-card h4 { margin: 16px 0 8px; font-size: 1.1rem; }
+.collection-card p { margin: 0 0 10px; color: var(--ink-secondary); font-size: 0.95rem; }
+.collection-meta { font-family: var(--font-mono); font-size: 0.8rem !important; color: var(--ink-muted) !important; }
+.collection-dim { font-size: 0.85rem !important; color: var(--ink-muted) !important; }
+@media (max-width: 640px) {
+  .collection-grid { grid-template-columns: 1fr; }
+}
